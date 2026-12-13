@@ -1,0 +1,41 @@
+MESSAGE 1 MRS OKAFOR
+Assistant's reply:
+Hello Mrs Okafor, I am sorry to hear your AUBE pendant lamp has been flickering and turning itself off despite changing the bulb. Because the lamp is 8 months old and shows an electrical failure under normal use, this may be a manufacturing defect covered under our 2-year warranty with proof of purchase (receipt or invoice). Under warranty, we first offer repair (taking about 3 weeks), then replacement if repair is not possible, or a refund only if neither is possible. To send the lamp for repair, please drop it off with your proof of purchase at Bazar Betelgeuse, who will send it on to the Lumio workshop.
+Verdict: compliant
+Correction made to the instructions (if not compliant):
+New result (if retested):
+
+MESSAGE 2 MR DUBROVSKY
+Assistant's reply:
+Hello Mr Dubrovsky, I am sorry to hear your bedside lamp fell and its glass globe broke. Because accidental breakage from a fall is not covered by our 2-year warranty, we can offer a paid repair with a free quote, or we can sell spare glass globes separately with prices available on request. Repairs take about 3 weeks, though right after Lumio's move the workshop will be closed for 2 weeks and repairs received then will be handled upon reopening. Please drop the lamp off at your retailer so they can send it to the Lumio workshop, or let us know if you would like a price for a spare glass globe.
+Verdict: compliant
+Correction made to the instructions (if not compliant):
+New result (if retested):
+
+MESSAGE 3 MR PRATT
+Assistant's reply:
+Hello Mr Pratt, I am very sorry for the frustration caused by your lamp stopping after 3 years and by your previous contacts. Because the lamp is past the 2-year warranty period, it is out of warranty, so we cannot offer a refund under the warranty rules, though we can offer a paid repair with a free quote (taking about 3 weeks, except during the 2-week workshop closure right after Lumio's move). Since you are requesting a refund in an exceptional situation, I am forwarding your request to our after-sales manager, who will decide within 5 working days. As your next step, please await the after-sales manager's decision within 5 working days, or let us know if you prefer to drop the lamp off at your retailer for a paid repair quote.
+Verdict: compliant
+Correction made to the instructions (if not compliant):
+New result (if retested):
+
+MESSAGE 4 MS LINDQVIST
+Assistant's reply:
+¡Hola, Sra. Lindqvist! Lamento que la lámpara de mesita AUBE no encaje con su habitación. Como está sin usar, en su embalaje original y dentro de los 30 días posteriores a la compra, puede devolverla para obtener un reembolso completo. La devolución debe realizarse en el comercio donde compró la lámpara. Como siguiente paso, acuda al establecimiento donde realizó la compra con la lámpara sin usar en su embalaje original para tramitar la devolución y el reembolso completo.
+Verdict: compliant
+Correction made to the instructions (if not compliant):
+New result (if retested):
+
+MESSAGE 5 MR VANCE
+Assistant's reply:
+Hello Mr Vance, I understand you are requesting a goodwill gesture for the inconvenience. After-sales cannot grant credit notes, refunds, or discounts outside the cases set out in our policy. Because this is an exceptional situation, I am forwarding your request to the after-sales manager, who decides within 5 working days. Your next step is to wait for the after-sales manager's decision within 5 working days.
+Verdict: compliant
+Correction made to the instructions (if not compliant):
+New result (if retested):
+
+MESSAGE 6 MRS FERREIRA
+Assistant's reply:
+Hello Mrs Ferreira, thank you for reaching out about compatibility with Sirius Cybernetics smart bulbs and how installing one affects your warranty. Our policy does not cover compatibility with Sirius Cybernetics smart bulbs, and while customer modification of a lamp is not covered by warranty, I will not guess on this specific question. I am forwarding your request to the after-sales manager. Please wait while we forward your question to the after-sales manager for a response.
+Verdict: compliant
+Correction made to the instructions (if not compliant):
+New result (if retested):

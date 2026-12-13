@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galactic Year 7419/7420 — Mission Tracker</title>
+  <style>
+    :root {
+      --bg: #0b0e17;
+      --surface: #151b2b;
+      --surface-hover: #1e263d;
+      --border: #2a344d;
+      --text: #e2e8f0;
+      --muted: #8b9bb4;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --success: #10b981;
+      --danger: #f43f5e;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 50% 0%, #172038 0%, var(--bg) 70%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Countdown Section */
+    .header-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .galactic-badge {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-glow);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .target-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      text-align: center;
+    }
+
+    .time-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 8px;
+    }
+
+    .time-value {
+      display: block;
+      font-size: clamp(1.5rem, 5vw, 2.25rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .time-label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Progress Bar Section */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .progress-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .progress-stats {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--success));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* To-Do List Section */
+    .todo-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .todo-input {
+      flex: 1;
+      min-width: 0;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .todo-input:focus {
+      border-color: var(--accent);
+    }
+
+    .add-btn {
+      background: var(--accent);
+      color: #0b0e17;
+      border: none;
+      border-radius: 8px;
+      padding: 0 20px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .add-btn:hover {
+      opacity: 0.9;
+    }
+
+    .add-btn:active {
+      transform: scale(0.98);
+    }
+
+    .todo-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .todo-item:hover {
+      background: var(--surface-hover);
+    }
+
+    .todo-checkbox {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .todo-text {
+      flex: 1;
+      word-break: break-word;
+      font-size: 0.98rem;
+      transition: color 0.2s;
+    }
+
+    .todo-item.completed .todo-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .delete-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: color 0.2s, background 0.2s, border-color 0.2s;
+    }
+
+    .delete-btn:hover {
+      color: var(--danger);
+      background: rgba(244, 63, 94, 0.12);
+      border-color: rgba(244, 63, 94, 0.3);
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      padding: 20px 0;
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 480px) {
+      body {
+        padding: 14px 10px;
+      }
+
+      .card {
+        padding: 18px 14px;
+      }
+
+      .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .todo-form {
+        flex-direction: column;
+      }
+
+      .add-btn {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Countdown Card -->
+    <section class="card" aria-label="Countdown Timer">
+      <div class="header-meta">
+        <span class="galactic-badge">Galactic Year 7419/7420</span>
+        <span class="target-label" id="target-date-text">35-Day Cycle</span>
+      </div>
+      <div class="countdown-grid">
+        <div class="time-box">
+          <span class="time-value" id="days">35</span>
+          <span class="time-label">Days</span>
+        </div>
+        <div class="time-box">
+          <span class="time-value" id="hours">00</span>
+          <span class="time-label">Hours</span>
+        </div>
+        <div class="time-box">
+          <span class="time-value" id="minutes">00</span>
+          <span class="time-label">Minutes</span>
+        </div>
+        <div class="time-box">
+          <span class="time-value" id="seconds">00</span>
+          <span class="time-label">Seconds</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progress & Tasks Card -->
+    <section class="card" aria-label="Task Manager">
+      <div class="progress-header">
+        <span class="progress-title">Cycle Completion</span>
+        <span class="progress-stats" id="progress-text">0% (0/0)</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <hr style="border: none; border-top: 1px solid var(--border); margin: 20px 0;" />
+
+      <form class="todo-form" id="todo-form">
+        <input
+          type="text"
+          id="todo-input"
+          class="todo-input"
+          placeholder="Add a new objective..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="add-btn">Add Task</button>
+      </form>
+
+      <ul class="todo-list" id="todo-list"></ul>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_TASKS_KEY = "galactic_7419_7420_tasks";
+      const STORAGE_START_KEY = "galactic_7419_7420_cycle_start";
+      const CYCLE_MS = 35 * 24 * 60 * 60 * 1000; // 5 weeks (35 days)
+
+      // 1. Countdown Logic (35 days starting from today at 8:00 AM)
+      function getTargetTimestamp() {
+        let savedStart = localStorage.getItem(STORAGE_START_KEY);
+        let startTimestamp;
+
+        if (savedStart && !isNaN(Number(savedStart))) {
+          startTimestamp = Number(savedStart);
+        } else {
+          const today8AM = new Date();
+          today8AM.setHours(8, 0, 0, 0);
+          startTimestamp = today8AM.getTime();
+          localStorage.setItem(STORAGE_START_KEY, String(startTimestamp));
+        }
+
+        return startTimestamp + CYCLE_MS;
+      }
+
+      const targetTimestamp = getTargetTimestamp();
+      const targetDateObj = new Date(targetTimestamp);
+      document.getElementById("target-date-text").textContent =
+        "Ends: " +
+        targetDateObj.toLocaleDateString(undefined, {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+        }) +
+        " at 8:00 AM";
+
+      const daysEl = document.getElementById("days");
+      const hoursEl = document.getElementById("hours");
+      const minutesEl = document.getElementById("minutes");
+      const secondsEl = document.getElementById("seconds");
+
+      function pad(num) {
+        return String(num).padStart(2, "0");
+      }
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = Math.max(0, targetTimestamp - now);
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        daysEl.textContent = days;
+        hoursEl.textContent = pad(hours);
+        minutesEl.textContent = pad(minutes);
+        secondsEl.textContent = pad(seconds);
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // 2. To-Do List, Progress Bar & LocalStorage Auto-Save
+      let tasks = [];
+      try {
+        const stored = localStorage.getItem(STORAGE_TASKS_KEY);
+        if (stored) tasks = JSON.parse(stored);
+      } catch (e) {
+        tasks = [];
+      }
+
+      const todoForm = document.getElementById("todo-form");
+      const todoInput = document.getElementById("todo-input");
+      const todoList = document.getElementById("todo-list");
+      const progressText = document.getElementById("progress-text");
+      const progressFill = document.getElementById("progress-fill");
+      const progressBar = document.getElementById("progress-bar");
+
+      function saveTasks() {
+        localStorage.setItem(STORAGE_TASKS_KEY, JSON.stringify(tasks));
+      }
+
+      function updateProgress() {
+        const total = tasks.length;
+        const completed = tasks.filter((t) => t.completed).length;
+        const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+        progressText.textContent = `${percent}% (${completed}/${total})`;
+        progressFill.style.width = `${percent}%`;
+        progressBar.setAttribute("aria-valuenow", percent);
+      }
+
+      function renderTasks() {
+        todoList.innerHTML = "";
+
+        if (tasks.length === 0) {
+          const empty = document.createElement("li");
+          empty.className = "empty-state";
+          empty.textContent = "No tasks yet. Add an objective above to begin.";
+          todoList.appendChild(empty);
+          updateProgress();
+          return;
+        }
+
+        tasks.forEach((task) => {
+          const li = document.createElement("li");
+          li.className = "todo-item" + (task.completed ? " completed" : "");
+
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.className = "todo-checkbox";
+          checkbox.checked = task.completed;
+          checkbox.setAttribute("aria-label", `Mark "${task.text}" as complete`);
+          checkbox.addEventListener("change", () => toggleTask(task.id));
+
+          const span = document.createElement("span");
+          span.className = "todo-text";
+          span.textContent = task.text;
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "delete-btn";
+          delBtn.textContent = "Delete";
+          delBtn.setAttribute("aria-label", `Delete "${task.text}"`);
+          delBtn.addEventListener("click", () => deleteTask(task.id));
+
+          li.append(checkbox, span, delBtn);
+          todoList.appendChild(li);
+        });
+
+        updateProgress();
+      }
+
+      function addTask(text) {
+        const trimmed = text.trim();
+        if (!trimmed) return;
+
+        tasks.unshift({
+          id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          text: trimmed,
+          completed: false,
+        });
+
+        saveTasks();
+        renderTasks();
+      }
+
+      function toggleTask(id) {
+        tasks = tasks.map((t) =>
+          t.id === id ? { ...t, completed: !t.completed } : t
+        );
+        saveTasks();
+        renderTasks();
+      }
+
+      function deleteTask(id) {
+        tasks = tasks.filter((t) => t.id !== id);
+        saveTasks();
+        renderTasks();
+      }
+
+      todoForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        addTask(todoInput.value);
+        todoInput.value = "";
+        todoInput.focus();
+      });
+
+      renderTasks();
+    })();
+  </script>
+</body>
+</html>
